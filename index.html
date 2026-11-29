@@ -4,84 +4,746 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Half-Baked</title>
-<meta name="description" content="덜 익은 아이디어를 굽는 곳">
-<meta name="theme-color" content="#121010">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F6EEDF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121010" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Half-Baked">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=5">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=5">
 <link rel="icon" type="image/png" href="favicon.png?v=5">
-<script>
-  // 실제 앱 주소 (Apps Script 웹앱)
-  var APP_URL = 'https://script.google.com/macros/s/AKfycbz7gmWZ2V3Aud9YDXBWRxm2cLTd3ItGiHaeoLRywNPo9IVLLOqX4CR4covbv4zx0dpiOA/exec';
-  // 홈 화면 아이콘으로 실행했을 때만 바로 앱으로 이동 (브라우저로 열면 안내 화면을 보여줌)
-  // iOS 홈 화면 아이콘으로 실행했을 때만, 화면이 실제로 보일 때 앱으로 이동
-  // (홈 화면에 추가하는 동안 iOS가 페이지를 몰래 읽을 때는 넘어가지 않도록)
-  function goIfLaunched(){
-    if (window.navigator.standalone === true && document.visibilityState === 'visible') {
-      setTimeout(function(){ location.replace(APP_URL); }, 400);
-    }
-  }
-  window.addEventListener('pageshow', goIfLaunched);
-</script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap">
 <style>
-  :root{--paper:#121010;--surface:#1D1917;--fg:#F4EBDD;--muted:#B9AC9C;--line:#F4EBDD;--primary:#F07A3A;--ink:#141110}
+  /* ===== Half-Baked 토큰: 만화 외곽선 · 크림 · 주황 ===== */
+  :root{
+    --paper:#F6EEDF; --surface:#FFFAF1; --surface-2:#EFE3CD;
+    --ink:#141110; --fg:#141110; --muted:#5E5349; --line:#141110; --line-soft:#D9C9AE;
+    --primary:#E2692B; --on-primary:#141110; --primary-deep:#B4491A; --primary-tint:#FBE1D0;
+    --crust:#C8842F; --mitt:#4F86B8;
+    --danger:#C62828; --danger-tint:#FBE0DC;
+    --ring:#141110; --shadow:3px 3px 0 var(--ink);
+    /* 단계 색 (밝은 배경용) */
+    --s-dough:#7A6243; --s-proof:#A16207; --s-oven:#C2410C;
+    --s-done:#15803D; --s-frozen:#1D4ED8; --s-trash:#57534E;
+    --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:24px; --sp-6:32px;
+    --r-sm:8px; --r-md:12px; --r-lg:18px; --r-xl:24px;
+    --t-fast:110ms; --t-base:180ms; --ease:cubic-bezier(.2,.8,.2,1);
+    --icon:18px;
+    --display:"Bagel Fat One","Pretendard Variable",Pretendard,sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#121010; --surface:#1D1917; --surface-2:#2A2320;
+      --fg:#F4EBDD; --muted:#B9AC9C; --line:#F4EBDD; --line-soft:#3A322D;
+      --primary:#F07A3A; --on-primary:#141110; --primary-deep:#FF9A5E; --primary-tint:#3A2216;
+      --danger:#FF7B72; --danger-tint:#3B1A17; --ring:#F07A3A;
+      --shadow:3px 3px 0 #000;
+      --s-dough:#D8C3A0; --s-proof:#F5C26B; --s-oven:#FF9A5E;
+      --s-done:#6EE7A0; --s-frozen:#93B8FF; --s-trash:#A8A29E;
+    }
+  }
+
   *{box-sizing:border-box}
-  body{margin:0;min-height:100dvh;background:var(--paper);color:var(--fg);display:flex;align-items:center;justify-content:center;
-    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;
-    padding:calc(24px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));-webkit-font-smoothing:antialiased}
-  main{width:100%;max-width:380px;text-align:center}
-  .icon{width:132px;height:132px;margin:0 auto 18px;display:block;filter:drop-shadow(5px 5px 0 #000)}
-  h1{font-family:"Bagel Fat One",sans-serif;font-weight:400;font-size:40px;line-height:1;margin:0 0 8px}
-  .tag{color:var(--muted);margin:0 0 28px;font-weight:500}
-  .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;border-radius:14px;
-    background:var(--primary);color:var(--ink);font-weight:800;font-size:17px;text-decoration:none;
-    border:2px solid var(--line);box-shadow:4px 4px 0 #000;transition:transform .1s,box-shadow .1s}
-  .btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #000}
-  .btn:focus-visible{outline:3px solid var(--primary);outline-offset:4px}
-  .guide{margin-top:28px;text-align:left;background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:16px 18px;box-shadow:4px 4px 0 #000}
-  .guide b{display:block;margin-bottom:8px;font-size:15px}
-  .guide ol{margin:0;padding-left:20px;color:var(--muted);font-size:14px;line-height:1.7}
-  .guide strong{color:var(--fg)}
-  .os{display:none}
-  .ios .os.ios,.android .os.android,.other .os.other{display:block}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--fg);
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+    font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
+  html,body{touch-action:manipulation;overscroll-behavior-y:none}
+  button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+  @media (hover:none){ .kbd-wrap{display:none} }
+  :focus-visible{outline:3px solid var(--ring);outline-offset:3px;border-radius:var(--r-sm)}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  svg.i{width:var(--icon);height:var(--icon);flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+  .wrap{max-width:640px;margin:0 auto;
+    padding:calc(var(--sp-4) + env(safe-area-inset-top)) calc(var(--sp-4) + env(safe-area-inset-right)) calc(96px + env(safe-area-inset-bottom)) calc(var(--sp-4) + env(safe-area-inset-left))}
+
+  /* 공통 만화 테두리 */
+  .ink{border:2px solid var(--line);box-shadow:var(--shadow)}
+  .press{transition:transform var(--t-fast) var(--ease),box-shadow var(--t-fast) var(--ease),background var(--t-fast) var(--ease)}
+  .press:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+
+  /* ===== 헤더 ===== */
+  header{display:flex;align-items:center;gap:var(--sp-3);margin:var(--sp-2) 0 var(--sp-4)}
+  .logo{width:56px;height:56px;flex:none;border-radius:16px;overflow:hidden;border:2px solid var(--line);box-shadow:var(--shadow)}
+  .logo svg{display:block;width:100%;height:100%}
+  header h1{font-family:var(--display);font-weight:400;font-size:28px;line-height:1;margin:0;letter-spacing:0}
+  header p{margin:4px 0 0;font-size:13px;color:var(--muted);font-weight:500}
+  .icon-btn{margin-left:auto;width:44px;height:44px;border-radius:var(--r-md);background:var(--surface);color:var(--fg);display:grid;place-items:center}
+  .icon-btn.spin svg{animation:spin .8s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* 곰 말풍선 */
+  .bubble{position:relative;margin:0 0 var(--sp-5) 18px;padding:10px 14px;border-radius:var(--r-lg);
+    background:var(--surface);font-size:14px;font-weight:600}
+  .bubble::before{content:"";position:absolute;left:-10px;top:-12px;width:18px;height:18px;background:var(--surface);
+    border-left:2px solid var(--line);border-top:2px solid var(--line);transform:rotate(45deg) skew(8deg,8deg)}
+  .bubble b{color:var(--primary-deep)}
+
+  /* ===== 캡처 카드 ===== */
+  .capture{background:var(--surface);border-radius:var(--r-xl);padding:var(--sp-4) var(--sp-4) var(--sp-4)}
+  .label{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--muted);margin:0 0 var(--sp-2)}
+  .capture .label{color:var(--primary-deep)}
+  .capture textarea{width:100%;border:0;outline:0;background:transparent;resize:none;padding:0;
+    font:inherit;font-size:18px;font-weight:600;color:var(--fg);min-height:54px;line-height:1.45}
+  textarea::placeholder,input::placeholder{color:var(--muted);opacity:.75;font-weight:500}
+  .capture .why{width:100%;border:0;border-top:2px dashed var(--line-soft);outline:0;background:transparent;
+    font:inherit;font-size:16px;color:var(--fg);padding:var(--sp-3) 0 var(--sp-1);margin-top:var(--sp-2)}
+  .err{display:none;color:var(--danger);font-size:13px;font-weight:600;margin-top:var(--sp-1)}
+  .err.show{display:block}
+
+  .chips{display:flex;gap:var(--sp-2);flex-wrap:wrap}
+  .capture .chips{margin-top:var(--sp-3)}
+  .chip{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 var(--sp-3);
+    border-radius:999px;border:2px solid var(--line-soft);background:var(--surface);color:var(--muted);
+    font-size:14px;font-weight:600;white-space:nowrap;position:relative;
+    transition:background var(--t-fast) var(--ease),color var(--t-fast) var(--ease),border-color var(--t-fast) var(--ease)}
+  .chip::after{content:"";position:absolute;inset:-4px 0}
+  .chip svg.i{--icon:16px}
+  .chip:hover{border-color:var(--line);color:var(--fg)}
+  .chip[aria-pressed="true"]{background:var(--fg);border-color:var(--fg);color:var(--paper)}
+
+  .cap-foot{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);margin-top:var(--sp-4)}
+  .hint{font-size:13px;color:var(--muted);font-weight:500}
+  .kbd{font-size:12px;border:1px solid var(--line-soft);border-bottom-width:2px;border-radius:5px;padding:0 5px;margin:0 2px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:0 var(--sp-4);
+    border-radius:var(--r-md);border:2px solid var(--line);font-weight:800;font-size:15px;background:var(--surface);color:var(--fg)}
+  .btn-primary{background:var(--primary);color:var(--on-primary);box-shadow:var(--shadow)}
+  .btn-primary:hover{filter:brightness(1.05)}
+  .btn-primary:disabled{opacity:.5;cursor:not-allowed}
+  .btn-ghost{box-shadow:none}
+  .btn-ghost:hover{background:var(--surface-2)}
+  .btn-danger{border-color:transparent;background:transparent;color:var(--danger)}
+  .btn-danger:hover{background:var(--danger-tint)}
+  .btn-danger.confirm{background:var(--danger);color:#fff;border-color:var(--line)}
+
+  /* ===== 필터 바 ===== */
+  .filters{position:sticky;top:0;z-index:5;background:var(--paper);margin:0 calc(-1 * var(--sp-4));
+    padding:var(--sp-5) var(--sp-4) var(--sp-3)}
+  .filters.stuck{border-bottom:2px solid var(--line)}
+  .tabs{display:flex;gap:var(--sp-2);overflow-x:auto;scrollbar-width:none;padding:2px 4px 6px 2px;margin:-2px}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 var(--sp-3);
+    border-radius:999px;border:2px solid transparent;background:transparent;color:var(--muted);font-size:14px;font-weight:700;
+    transition:background var(--t-fast) var(--ease),color var(--t-fast) var(--ease)}
+  .tab:hover{background:var(--surface-2);color:var(--fg)}
+  .tab[aria-pressed="true"]{background:var(--surface);border-color:var(--line);color:var(--fg);box-shadow:2px 2px 0 var(--ink)}
+  .tab .dot{width:10px;height:10px;border-radius:50%;background:var(--c);border:1.5px solid var(--line)}
+  .tab .n{font-size:12px;font-variant-numeric:tabular-nums;min-width:22px;height:22px;padding:0 6px;border-radius:999px;
+    background:var(--surface-2);color:var(--muted);display:inline-grid;place-items:center}
+  .tab[aria-pressed="true"] .n{background:var(--primary);color:var(--on-primary)}
+  .tools{display:grid;grid-template-columns:1fr auto auto;gap:var(--sp-2);margin-top:var(--sp-3)}
+  .search{position:relative}
+  .search svg.i{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);--icon:16px;pointer-events:none}
+  .control{height:44px;border-radius:var(--r-md);border:2px solid var(--line-soft);background:var(--surface);
+    color:var(--fg);font:inherit;font-size:16px;font-weight:500;padding:0 var(--sp-3);outline:none;width:100%;
+    transition:border-color var(--t-fast) var(--ease)}
+  .control:focus{border-color:var(--line)}
+  .search .control{padding-left:36px}
+  select.control{appearance:none;-webkit-appearance:none;padding-right:30px;max-width:130px;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238A7B6A' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 10px center}
+
+  /* ===== 목록 카드 ===== */
+  .list{display:flex;flex-direction:column;gap:var(--sp-3)}
+  .item{display:block;width:100%;text-align:left;background:var(--surface);border-radius:var(--r-lg);
+    padding:var(--sp-4) var(--sp-4) var(--sp-4) calc(var(--sp-4) + 6px);position:relative;overflow:hidden}
+  .item::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:var(--c);border-right:2px solid var(--line)}
+  .item:hover{background:color-mix(in srgb,var(--surface) 92%,var(--primary))}
+  .item.pending{opacity:.6}
+  .item-head{display:flex;gap:var(--sp-3);align-items:flex-start}
+  .item .t{flex:1;font-weight:700;font-size:16px;word-break:break-word}
+  .score{flex:none;display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:800;font-variant-numeric:tabular-nums;
+    padding:2px 8px;border-radius:999px;border:2px solid var(--line);background:var(--primary);color:var(--on-primary)}
+  .item .w{color:var(--muted);font-size:14px;margin-top:2px;word-break:break-word}
+  .next{display:flex;gap:6px;align-items:flex-start;margin-top:var(--sp-3);font-size:14px;font-weight:600;
+    padding:var(--sp-2) var(--sp-3);border-radius:var(--r-sm);background:var(--surface-2);border:1.5px dashed var(--line-soft)}
+  .next svg.i{--icon:16px;margin-top:3px;color:var(--primary-deep)}
+  .meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:var(--sp-3);font-size:13px}
+  .tag{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:6px;
+    background:var(--surface-2);color:var(--muted);font-weight:600}
+  .tag svg.i{--icon:14px}
+  .tag.stage{color:var(--c);background:color-mix(in srgb,var(--c) 15%,transparent)}
+  .date{margin-left:auto;color:var(--muted);font-variant-numeric:tabular-nums;font-weight:500}
+
+  .empty{text-align:center;padding:var(--sp-6) var(--sp-4);color:var(--muted)}
+  .empty .face{width:88px;height:88px;margin:0 auto var(--sp-3);border-radius:22px;overflow:hidden;border:2px solid var(--line);box-shadow:var(--shadow)}
+  .empty .face svg{display:block;width:100%;height:100%}
+  .empty b{display:block;color:var(--fg);font-size:17px;margin-bottom:4px;font-family:var(--display);font-weight:400;letter-spacing:0}
+
+  .skel{height:96px;border-radius:var(--r-lg);border:2px solid var(--line-soft);
+    background:linear-gradient(90deg,var(--surface) 0%,var(--surface-2) 50%,var(--surface) 100%);background-size:200% 100%;
+    animation:shimmer 1.2s ease-in-out infinite}
+  @keyframes shimmer{from{background-position:100% 0}to{background-position:-100% 0}}
+
+  /* ===== 편집 바텀시트 ===== */
+  dialog.sheet{width:100%;max-width:640px;max-height:92dvh;margin:auto auto 0;padding:0;
+    border:2px solid var(--line);border-bottom:0;border-radius:var(--r-xl) var(--r-xl) 0 0;background:var(--paper);color:var(--fg);overflow:hidden}
+  dialog.sheet[open]{display:flex;flex-direction:column;animation:sheetIn 240ms var(--ease)}
+  dialog.sheet::backdrop{background:rgba(20,17,16,.55);animation:fade 200ms ease}
+  @keyframes sheetIn{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+  @keyframes fade{from{opacity:0}}
+  .sheet-head{display:flex;align-items:center;gap:var(--sp-3);padding:var(--sp-4) var(--sp-3) var(--sp-3) var(--sp-5);
+    border-bottom:2px solid var(--line);background:var(--primary);color:var(--on-primary);position:relative}
+  .sheet-head::before{content:"";position:absolute;top:6px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:2px;background:var(--on-primary);opacity:.5}
+  .sheet-head h2{font-family:var(--display);font-weight:400;font-size:22px;margin:4px 0 0;flex:1;letter-spacing:0;color:#141110}
+  .sheet-head .icon-btn{margin-top:4px;border:2px solid #141110;background:#FFFAF1;color:#141110}
+  .sheet-body{overflow:auto;padding:var(--sp-5);overscroll-behavior:contain}
+  .field{margin-bottom:var(--sp-5)}
+  .field input,.field textarea{width:100%;border-radius:var(--r-md);border:2px solid var(--line-soft);background:var(--surface);
+    color:var(--fg);font:inherit;font-size:16px;padding:10px var(--sp-3);outline:none;resize:vertical;
+    transition:border-color var(--t-fast) var(--ease)}
+  .field input:focus,.field textarea:focus{border-color:var(--line)}
+  .field .help{font-size:13px;color:var(--muted);margin-top:6px}
+  .stage-chip .dot{width:10px;height:10px;border-radius:50%;background:var(--c);border:1.5px solid var(--line)}
+  .stage-chip .sub{font-weight:500;opacity:.7;font-size:12px}
+  .stage-chip[aria-pressed="true"]{background:var(--c);border-color:var(--line);color:var(--paper)}
+
+  .scores{display:flex;flex-direction:column;gap:var(--sp-3)}
+  .score-row{display:grid;grid-template-columns:78px 1fr;align-items:center;gap:var(--sp-3)}
+  .score-row .lbl{font-size:14px;font-weight:700}
+  .seg{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+  .seg button{height:44px;border-radius:var(--r-sm);border:2px solid var(--line-soft);background:var(--surface);
+    color:var(--muted);font-weight:800;font-variant-numeric:tabular-nums;
+    transition:background var(--t-fast) var(--ease),color var(--t-fast) var(--ease),border-color var(--t-fast) var(--ease)}
+  .seg button:hover{border-color:var(--line);color:var(--fg)}
+  .seg button.fill{background:var(--primary-tint);color:var(--primary-deep);border-color:var(--primary-tint)}
+  .seg button[aria-checked="true"]{background:var(--primary);color:var(--on-primary);border-color:var(--line);box-shadow:2px 2px 0 var(--ink)}
+  .total{display:flex;justify-content:space-between;align-items:center;gap:var(--sp-3);margin-top:var(--sp-3);
+    padding:var(--sp-3) var(--sp-4);border-radius:var(--r-md);background:var(--surface);border:2px solid var(--line);font-size:14px;font-weight:600}
+  .total .verdict{color:var(--muted);font-weight:600}
+  .total b{font-family:var(--display);font-weight:400;font-size:22px;letter-spacing:0;color:var(--primary-deep);font-variant-numeric:tabular-nums}
+  .sheet-foot{display:flex;align-items:center;gap:var(--sp-2);padding:var(--sp-3) var(--sp-5) calc(var(--sp-3) + env(safe-area-inset-bottom));
+    border-top:2px solid var(--line);background:var(--paper)}
+  .sheet-foot .spacer{flex:1}
+  .stamp{font-size:12px;color:var(--muted);text-align:center;margin-top:calc(-1 * var(--sp-2))}
+
+  .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,8px);
+    display:flex;align-items:center;gap:var(--sp-2);background:var(--surface);color:var(--fg);
+    border:2px solid var(--line);box-shadow:var(--shadow);
+    padding:10px var(--sp-4);border-radius:999px;font-size:14px;font-weight:700;
+    opacity:0;transition:opacity var(--t-base) var(--ease),transform var(--t-base) var(--ease);pointer-events:none;z-index:50;max-width:calc(100% - 32px)}
+  .toast .tface{width:26px;height:26px;border-radius:8px;overflow:hidden;flex:none;border:1.5px solid var(--line)}
+  .toast .tface svg{display:block;width:100%;height:100%}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* 열쇠 입력 화면 */
+  .gate{position:fixed;inset:0;z-index:40;background:var(--paper);display:none;align-items:center;justify-content:center;
+    padding:calc(24px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom))}
+  .gate.show{display:flex}
+  .gate main{width:100%;max-width:380px;text-align:center}
+  .gate .face{width:112px;height:112px;margin:0 auto 16px;border-radius:26px;overflow:hidden;border:2px solid var(--line);box-shadow:var(--shadow)}
+  .gate .face svg{display:block;width:100%;height:100%}
+  .gate h2{font-family:var(--display);font-weight:400;font-size:34px;margin:0 0 6px;letter-spacing:0}
+  .gate p{color:var(--muted);margin:0 0 22px;font-size:15px}
+  .gate input{width:100%;height:52px;border-radius:var(--r-md);border:2px solid var(--line);background:var(--surface);color:var(--fg);
+    font:inherit;font-size:17px;font-weight:600;padding:0 var(--sp-4);text-align:center;letter-spacing:.04em;outline:none;margin-bottom:var(--sp-3)}
+  .gate .btn{width:100%;min-height:52px}
+  .gate .err{margin:var(--sp-2) 0 0}
+  .gate .help{margin-top:18px;font-size:13px;color:var(--muted);line-height:1.6}
+  .foot-link{display:block;margin:var(--sp-6) auto 0;background:none;border:0;color:var(--muted);font-size:13px;text-decoration:underline;padding:var(--sp-2)}
+
+  @media (max-width:400px){
+    .tools{grid-template-columns:1fr 1fr}
+    .search{grid-column:1 / -1}
+    select.control{max-width:none}
+    .hint .kbd-wrap{display:none}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation-duration:1ms !important;animation-iteration-count:1 !important;transition-duration:1ms !important}
+  }
 </style>
 </head>
 <body>
-<main>
-  <img class="icon" src="icon.svg" alt="Half-Baked 아이콘: 반쯤 구운 전구 반죽을 든 제빵사 곰">
-  <h1>Half-Baked</h1>
-  <p class="tag">덜 익은 생각도 괜찮아. 일단 반죽부터.</p>
-  <a class="btn" id="open" href="">반죽하러 가기 →</a>
+<div class="wrap">
+  <header>
+    <div class="logo" aria-hidden="true"><svg viewBox="0 0 1024 1024" aria-hidden="true"><defs> <clipPath id="hb-frame"><rect width="1024" height="1024" rx="230"/></clipPath> <pattern id="hb-hatch" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"> <line x1="0" y1="0" x2="0" y2="18" stroke="#111" stroke-width="5"/> </pattern> <pattern id="hb-dots" width="26" height="26" patternUnits="userSpaceOnUse"> <circle cx="6" cy="6" r="3.2" fill="#4F86B8"/> </pattern> </defs> <g clip-path="url(#hb-frame)" stroke="#111" stroke-linejoin="round" stroke-linecap="round"> <rect width="1024" height="1024" fill="#111" stroke="none"/> <path d="M250 1060 C250 880 330 800 512 800 C694 800 774 880 774 1060 Z" fill="#E2692B" stroke-width="16"/> <path d="M360 1060 L380 850 C430 830 594 830 644 850 L664 1060 Z" fill="#F4EBDD" stroke-width="14"/> <circle cx="290" cy="360" r="78" fill="#E2692B" stroke-width="16"/> <circle cx="290" cy="360" r="38" fill="#E8A866" stroke-width="10"/> <circle cx="734" cy="360" r="78" fill="#E2692B" stroke-width="16"/> <circle cx="734" cy="360" r="38" fill="#E8A866" stroke-width="10"/> <path d="M512 300 C700 300 790 420 790 560 C790 720 670 820 512 820 C354 820 234 720 234 560 C234 420 324 300 512 300 Z" fill="#E2692B" stroke-width="16"/> <path d="M262 600 C270 680 320 740 380 770 C350 700 300 660 262 600 Z" fill="url(#hb-hatch)" stroke="none"/> <path d="M762 600 C754 680 704 740 644 770 C674 700 724 660 762 600 Z" fill="url(#hb-hatch)" stroke="none"/> <path d="M340 330 C300 250 330 150 420 160 C440 80 584 80 604 160 C694 150 724 250 684 330 Z" fill="#F4EBDD" stroke-width="16"/> <path d="M440 190 C450 240 455 280 450 325 M584 190 C574 240 569 280 574 325 M512 140 C515 200 515 270 512 328" fill="none" stroke-width="8"/> <path d="M330 320 C400 300 624 300 694 320 L688 380 C620 362 404 362 336 380 Z" fill="#F4EBDD" stroke-width="16"/> <path d="M300 460 c14 -10 30 -6 34 6 c-10 10 -26 8 -34 -6z" fill="#F4EBDD" stroke="none"/> <circle cx="352" cy="448" r="7" fill="#F4EBDD" stroke="none"/> <path d="M380 450 C410 440 450 444 480 462" fill="none" stroke-width="22"/> <path d="M548 470 C580 430 620 418 660 426" fill="none" stroke-width="22"/> <circle cx="430" cy="520" r="44" fill="#fff" stroke-width="12"/> <circle cx="442" cy="532" r="15" fill="#111" stroke="none"/> <path d="M386 520 A44 44 0 0 1 474 520 Z" fill="#C9541E" stroke-width="12"/> <circle cx="600" cy="514" r="48" fill="#fff" stroke-width="12"/> <circle cx="590" cy="530" r="16" fill="#111" stroke="none"/> <path d="M552 508 A48 48 0 0 1 648 504 L648 504 C620 496 580 498 552 508 Z" fill="#C9541E" stroke-width="10"/> <ellipse cx="512" cy="660" rx="142" ry="104" fill="#E8A866" stroke-width="14"/> <path d="M470 610 C480 590 544 590 554 610 C556 640 528 652 512 652 C496 652 468 640 470 610 Z" fill="#111" stroke-width="8"/> <path d="M492 606 c8 -6 18 -6 24 0" fill="none" stroke="#fff" stroke-width="7"/> <path d="M512 654 L512 690 M452 720 C480 700 540 696 574 716" fill="none" stroke-width="12"/> <circle cx="430" cy="676" r="5" fill="#111" stroke="none"/> <circle cx="450" cy="696" r="5" fill="#111" stroke="none"/> <circle cx="594" cy="676" r="5" fill="#111" stroke="none"/> <circle cx="574" cy="696" r="5" fill="#111" stroke="none"/> <g transform="translate(512 866) scale(.8) translate(-512 -840)"> <g> <path d="M512 700 C602 700 660 764 660 840 C660 892 628 922 606 950 L418 950 C396 922 364 892 364 840 C364 764 422 700 512 700 Z" fill="#F2E6CF" stroke-width="14"/> <clipPath id="hb-bulbTop"><path d="M512 700 C602 700 660 764 660 840 C660 892 628 922 606 950 L418 950 C396 922 364 892 364 840 C364 764 422 700 512 700 Z"/></clipPath> <path clip-path="url(#hb-bulbTop)" d="M340 690 L690 690 L690 812 C640 834 610 800 566 826 C530 846 500 806 456 830 C410 852 380 820 340 836 Z" fill="#C8842F" stroke="none"/> <path d="M368 822 C410 846 440 812 470 832 C510 852 534 808 566 826 C606 846 630 812 658 822" fill="none" stroke-width="10"/> <path clip-path="url(#hb-bulbTop)" d="M420 740 c20 -14 44 -18 60 -14 M560 730 c20 4 40 18 50 34" fill="none" stroke="#F2C27A" stroke-width="10"/> <circle cx="470" cy="890" r="6" fill="#111" stroke="none" opacity=".35"/> <circle cx="550" cy="880" r="5" fill="#111" stroke="none" opacity=".35"/> <circle cx="512" cy="910" r="4" fill="#111" stroke="none" opacity=".35"/> <rect x="420" y="950" width="184" height="34" rx="10" fill="#9AA3AD" stroke-width="12"/> <rect x="432" y="984" width="160" height="34" rx="10" fill="#9AA3AD" stroke-width="12"/> </g> <path d="M300 940 C280 880 310 830 360 830 C400 830 410 870 400 920 C396 950 380 980 350 984 C324 986 308 966 300 940 Z" fill="#4F86B8" stroke-width="14"/> <path d="M318 900 c20 -6 44 -4 70 8" fill="none" stroke-width="8"/> <path d="M724 940 C744 880 714 830 664 830 C624 830 614 870 624 920 C628 950 644 980 674 984 C700 986 716 966 724 940 Z" fill="#4F86B8" stroke-width="14"/> <path d="M706 900 c-20 -6 -44 -4 -70 8" fill="none" stroke-width="8"/> </g> <path d="M800 640 l40 -26 M812 700 l48 0 M224 640 l-40 -26 M212 700 l-48 0" fill="none" stroke="#F2C27A" stroke-width="14"/> </g> </svg></div>
+    <div>
+      <h1>Half-Baked</h1>
+      <p id="status" aria-live="polite">오븐 예열 중…</p>
+    </div>
+    <button class="icon-btn ink press" id="reload" aria-label="새로고침"><svg class="i" data-i="refresh"></svg></button>
+  </header>
+  <div class="bubble ink" id="bubble" aria-live="polite">덜 익은 생각도 괜찮아. <b>일단 반죽부터.</b></div>
 
-  <section class="guide" aria-label="홈 화면에 추가하는 방법">
-    <b>홈 화면에 곰 아이콘으로 추가하기</b>
-    <ol class="os ios">
-      <li>Safari 아래쪽 <strong>공유 버튼(□↑)</strong>을 누르세요</li>
-      <li><strong>홈 화면에 추가</strong>를 고르세요</li>
-      <li>이름이 Half-Baked인지 확인하고 <strong>추가</strong></li>
-    </ol>
-    <ol class="os android">
-      <li>Chrome 오른쪽 위 <strong>⋮</strong>를 누르세요</li>
-      <li><strong>홈 화면에 추가</strong> (또는 앱 설치)를 고르세요</li>
-      <li><strong>추가</strong>를 누르면 끝</li>
-    </ol>
-    <ol class="os other">
-      <li>폰에서 이 페이지를 열어주세요</li>
-      <li>브라우저 메뉴에서 <strong>홈 화면에 추가</strong>를 고르세요</li>
-    </ol>
+  <!-- 빠른 캡처 -->
+  <section class="capture ink" aria-labelledby="capLabel">
+    <label class="label" id="capLabel" for="capTitle"><svg class="i" data-i="bulb"></svg>새 반죽</label>
+    <textarea id="capTitle" rows="2" placeholder="떠오른 걸 한 줄로 던져두세요" aria-describedby="capErr"></textarea>
+    <div class="err" id="capErr" role="alert">반죽할 게 없잖아. 한 줄은 적어줘.</div>
+    <label class="sr-only" for="capWhy">왜 떠올랐나</label>
+    <input class="why" id="capWhy" placeholder="왜 떠올랐나? (선택)" enterkeyhint="done">
+    <div class="chips" id="capAreas" role="group" aria-label="영역 (선택)"></div>
+    <div class="cap-foot">
+      <span class="hint">분류는 나중에<span class="kbd-wrap"> · <span class="kbd">⌘</span><span class="kbd">Enter</span></span></span>
+      <button class="btn btn-primary press" id="capSave"><svg class="i" data-i="plus"></svg>반죽 넣기</button>
+    </div>
   </section>
-</main>
+
+  <!-- 필터 -->
+  <div class="filters" id="filters">
+    <div class="tabs" id="tabs" role="group" aria-label="굽기 단계"></div>
+    <div class="tools">
+      <div class="search">
+        <svg class="i" data-i="search" aria-hidden="true"></svg>
+        <label class="sr-only" for="q">검색</label>
+        <input class="control" id="q" type="search" placeholder="검색" enterkeyhint="search">
+      </div>
+      <label class="sr-only" for="areaFilter">영역 필터</label>
+      <select class="control" id="areaFilter"></select>
+      <label class="sr-only" for="sort">정렬</label>
+      <select class="control" id="sort">
+        <option value="new">최신순</option>
+        <option value="score">점수순</option>
+        <option value="updated">수정순</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="list" id="list" aria-live="polite"></div>
+  <button class="foot-link" id="resetKey">열쇠 다시 입력</button>
+</div>
+
+<!-- 편집 시트 -->
+<dialog class="sheet" id="sheet" aria-labelledby="sheetTitle">
+  <div class="sheet-head">
+    <h2 id="sheetTitle">반죽 다듬기</h2>
+    <button class="icon-btn" id="eClose" aria-label="닫기"><svg class="i" data-i="x"></svg></button>
+  </div>
+  <div class="sheet-body">
+    <div class="field">
+      <label class="label" for="eTitle">아이디어</label>
+      <textarea id="eTitle" rows="2" aria-describedby="eErr"></textarea>
+      <div class="err" id="eErr" role="alert">빈 반죽은 못 구워. 내용을 적어줘.</div>
+    </div>
+    <div class="field">
+      <label class="label" for="eWhy">왜 떠올랐나</label>
+      <input id="eWhy">
+    </div>
+    <div class="field">
+      <span class="label" id="eAreasL">영역</span>
+      <div class="chips" id="eAreas" role="group" aria-labelledby="eAreasL"></div>
+    </div>
+    <div class="field">
+      <span class="label" id="eStagesL">굽기 단계</span>
+      <div class="chips" id="eStages" role="group" aria-labelledby="eStagesL"></div>
+    </div>
+    <div class="field">
+      <span class="label">굽기 점수</span>
+      <div class="scores" id="eScores"></div>
+      <div class="total"><span class="verdict" id="eVerdict">세 개 다 매겨봐.</span><b id="eTotal">–</b></div>
+    </div>
+    <div class="field">
+      <label class="label" for="eNext">다음 행동</label>
+      <input id="eNext" placeholder="예) 경쟁 앱 3개 리뷰 읽어보기">
+      <div class="help">바로 할 수 있는 구체적인 한 가지</div>
+    </div>
+    <div class="field">
+      <label class="label" for="eTags">태그</label>
+      <input id="eTags" placeholder="예) 재사용, AI, 주말작업">
+      <div class="help">쉼표로 구분</div>
+    </div>
+    <div class="field">
+      <label class="label" for="eNote">메모 · 버린 이유</label>
+      <textarea id="eNote" rows="3"></textarea>
+    </div>
+    <div class="stamp" id="eStamp"></div>
+  </div>
+  <div class="sheet-foot">
+    <button class="btn btn-danger" id="eDel"><svg class="i" data-i="trash"></svg><span>삭제</span></button>
+    <span class="spacer"></span>
+    <button class="btn btn-ghost press" id="eCancel">취소</button>
+    <button class="btn btn-primary press" id="eSave">저장</button>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- 열쇠 입력 -->
+<section class="gate" id="gate" aria-labelledby="gateTitle">
+  <main>
+    <div class="face" aria-hidden="true"><svg viewBox="0 0 1024 1024" aria-hidden="true"><defs> <clipPath id="hb-frame"><rect width="1024" height="1024" rx="230"/></clipPath> <pattern id="hb-hatch" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"> <line x1="0" y1="0" x2="0" y2="18" stroke="#111" stroke-width="5"/> </pattern> <pattern id="hb-dots" width="26" height="26" patternUnits="userSpaceOnUse"> <circle cx="6" cy="6" r="3.2" fill="#4F86B8"/> </pattern> </defs> <g clip-path="url(#hb-frame)" stroke="#111" stroke-linejoin="round" stroke-linecap="round"> <rect width="1024" height="1024" fill="#111" stroke="none"/> <path d="M250 1060 C250 880 330 800 512 800 C694 800 774 880 774 1060 Z" fill="#E2692B" stroke-width="16"/> <path d="M360 1060 L380 850 C430 830 594 830 644 850 L664 1060 Z" fill="#F4EBDD" stroke-width="14"/> <circle cx="290" cy="360" r="78" fill="#E2692B" stroke-width="16"/> <circle cx="290" cy="360" r="38" fill="#E8A866" stroke-width="10"/> <circle cx="734" cy="360" r="78" fill="#E2692B" stroke-width="16"/> <circle cx="734" cy="360" r="38" fill="#E8A866" stroke-width="10"/> <path d="M512 300 C700 300 790 420 790 560 C790 720 670 820 512 820 C354 820 234 720 234 560 C234 420 324 300 512 300 Z" fill="#E2692B" stroke-width="16"/> <path d="M262 600 C270 680 320 740 380 770 C350 700 300 660 262 600 Z" fill="url(#hb-hatch)" stroke="none"/> <path d="M762 600 C754 680 704 740 644 770 C674 700 724 660 762 600 Z" fill="url(#hb-hatch)" stroke="none"/> <path d="M340 330 C300 250 330 150 420 160 C440 80 584 80 604 160 C694 150 724 250 684 330 Z" fill="#F4EBDD" stroke-width="16"/> <path d="M440 190 C450 240 455 280 450 325 M584 190 C574 240 569 280 574 325 M512 140 C515 200 515 270 512 328" fill="none" stroke-width="8"/> <path d="M330 320 C400 300 624 300 694 320 L688 380 C620 362 404 362 336 380 Z" fill="#F4EBDD" stroke-width="16"/> <path d="M300 460 c14 -10 30 -6 34 6 c-10 10 -26 8 -34 -6z" fill="#F4EBDD" stroke="none"/> <circle cx="352" cy="448" r="7" fill="#F4EBDD" stroke="none"/> <path d="M380 450 C410 440 450 444 480 462" fill="none" stroke-width="22"/> <path d="M548 470 C580 430 620 418 660 426" fill="none" stroke-width="22"/> <circle cx="430" cy="520" r="44" fill="#fff" stroke-width="12"/> <circle cx="442" cy="532" r="15" fill="#111" stroke="none"/> <path d="M386 520 A44 44 0 0 1 474 520 Z" fill="#C9541E" stroke-width="12"/> <circle cx="600" cy="514" r="48" fill="#fff" stroke-width="12"/> <circle cx="590" cy="530" r="16" fill="#111" stroke="none"/> <path d="M552 508 A48 48 0 0 1 648 504 L648 504 C620 496 580 498 552 508 Z" fill="#C9541E" stroke-width="10"/> <ellipse cx="512" cy="660" rx="142" ry="104" fill="#E8A866" stroke-width="14"/> <path d="M470 610 C480 590 544 590 554 610 C556 640 528 652 512 652 C496 652 468 640 470 610 Z" fill="#111" stroke-width="8"/> <path d="M492 606 c8 -6 18 -6 24 0" fill="none" stroke="#fff" stroke-width="7"/> <path d="M512 654 L512 690 M452 720 C480 700 540 696 574 716" fill="none" stroke-width="12"/> <circle cx="430" cy="676" r="5" fill="#111" stroke="none"/> <circle cx="450" cy="696" r="5" fill="#111" stroke="none"/> <circle cx="594" cy="676" r="5" fill="#111" stroke="none"/> <circle cx="574" cy="696" r="5" fill="#111" stroke="none"/> <g transform="translate(512 866) scale(.8) translate(-512 -840)"> <g> <path d="M512 700 C602 700 660 764 660 840 C660 892 628 922 606 950 L418 950 C396 922 364 892 364 840 C364 764 422 700 512 700 Z" fill="#F2E6CF" stroke-width="14"/> <clipPath id="hb-bulbTop"><path d="M512 700 C602 700 660 764 660 840 C660 892 628 922 606 950 L418 950 C396 922 364 892 364 840 C364 764 422 700 512 700 Z"/></clipPath> <path clip-path="url(#hb-bulbTop)" d="M340 690 L690 690 L690 812 C640 834 610 800 566 826 C530 846 500 806 456 830 C410 852 380 820 340 836 Z" fill="#C8842F" stroke="none"/> <path d="M368 822 C410 846 440 812 470 832 C510 852 534 808 566 826 C606 846 630 812 658 822" fill="none" stroke-width="10"/> <path clip-path="url(#hb-bulbTop)" d="M420 740 c20 -14 44 -18 60 -14 M560 730 c20 4 40 18 50 34" fill="none" stroke="#F2C27A" stroke-width="10"/> <circle cx="470" cy="890" r="6" fill="#111" stroke="none" opacity=".35"/> <circle cx="550" cy="880" r="5" fill="#111" stroke="none" opacity=".35"/> <circle cx="512" cy="910" r="4" fill="#111" stroke="none" opacity=".35"/> <rect x="420" y="950" width="184" height="34" rx="10" fill="#9AA3AD" stroke-width="12"/> <rect x="432" y="984" width="160" height="34" rx="10" fill="#9AA3AD" stroke-width="12"/> </g> <path d="M300 940 C280 880 310 830 360 830 C400 830 410 870 400 920 C396 950 380 980 350 984 C324 986 308 966 300 940 Z" fill="#4F86B8" stroke-width="14"/> <path d="M318 900 c20 -6 44 -4 70 8" fill="none" stroke-width="8"/> <path d="M724 940 C744 880 714 830 664 830 C624 830 614 870 624 920 C628 950 644 980 674 984 C700 986 716 966 724 940 Z" fill="#4F86B8" stroke-width="14"/> <path d="M706 900 c-20 -6 -44 -4 -70 8" fill="none" stroke-width="8"/> </g> <path d="M800 640 l40 -26 M812 700 l48 0 M224 640 l-40 -26 M212 700 l-48 0" fill="none" stroke="#F2C27A" stroke-width="14"/> </g> </svg></div>
+    <h2 id="gateTitle">Half-Baked</h2>
+    <p>주인만 들어올 수 있어. 열쇠 줘.</p>
+    <label class="sr-only" for="keyInput">열쇠</label>
+    <input id="keyInput" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="열쇠 입력" aria-describedby="keyErr">
+    <button class="btn btn-primary press" id="keySave">들어가기</button>
+    <div class="err" id="keyErr" role="alert"></div>
+    <div class="help">열쇠는 Apps Script 편집기에서 <b>setupKey</b>를 실행하면<br>실행 로그에 나와요. 한 번만 입력하면 돼요.</div>
+  </main>
+</section>
+
 <script>
-  document.getElementById('open').href = APP_URL;
-  var ua = navigator.userAgent;
-  document.body.className = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) ? 'ios'
-    : /Android/.test(ua) ? 'android' : 'other';
+const BEAR = `<svg viewBox="0 0 1024 1024" aria-hidden="true"><defs> <clipPath id="hb-frame"><rect width="1024" height="1024" rx="230"/></clipPath> <pattern id="hb-hatch" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"> <line x1="0" y1="0" x2="0" y2="18" stroke="#111" stroke-width="5"/> </pattern> <pattern id="hb-dots" width="26" height="26" patternUnits="userSpaceOnUse"> <circle cx="6" cy="6" r="3.2" fill="#4F86B8"/> </pattern> </defs> <g clip-path="url(#hb-frame)" stroke="#111" stroke-linejoin="round" stroke-linecap="round"> <rect width="1024" height="1024" fill="#111" stroke="none"/> <path d="M250 1060 C250 880 330 800 512 800 C694 800 774 880 774 1060 Z" fill="#E2692B" stroke-width="16"/> <path d="M360 1060 L380 850 C430 830 594 830 644 850 L664 1060 Z" fill="#F4EBDD" stroke-width="14"/> <circle cx="290" cy="360" r="78" fill="#E2692B" stroke-width="16"/> <circle cx="290" cy="360" r="38" fill="#E8A866" stroke-width="10"/> <circle cx="734" cy="360" r="78" fill="#E2692B" stroke-width="16"/> <circle cx="734" cy="360" r="38" fill="#E8A866" stroke-width="10"/> <path d="M512 300 C700 300 790 420 790 560 C790 720 670 820 512 820 C354 820 234 720 234 560 C234 420 324 300 512 300 Z" fill="#E2692B" stroke-width="16"/> <path d="M262 600 C270 680 320 740 380 770 C350 700 300 660 262 600 Z" fill="url(#hb-hatch)" stroke="none"/> <path d="M762 600 C754 680 704 740 644 770 C674 700 724 660 762 600 Z" fill="url(#hb-hatch)" stroke="none"/> <path d="M340 330 C300 250 330 150 420 160 C440 80 584 80 604 160 C694 150 724 250 684 330 Z" fill="#F4EBDD" stroke-width="16"/> <path d="M440 190 C450 240 455 280 450 325 M584 190 C574 240 569 280 574 325 M512 140 C515 200 515 270 512 328" fill="none" stroke-width="8"/> <path d="M330 320 C400 300 624 300 694 320 L688 380 C620 362 404 362 336 380 Z" fill="#F4EBDD" stroke-width="16"/> <path d="M300 460 c14 -10 30 -6 34 6 c-10 10 -26 8 -34 -6z" fill="#F4EBDD" stroke="none"/> <circle cx="352" cy="448" r="7" fill="#F4EBDD" stroke="none"/> <path d="M380 450 C410 440 450 444 480 462" fill="none" stroke-width="22"/> <path d="M548 470 C580 430 620 418 660 426" fill="none" stroke-width="22"/> <circle cx="430" cy="520" r="44" fill="#fff" stroke-width="12"/> <circle cx="442" cy="532" r="15" fill="#111" stroke="none"/> <path d="M386 520 A44 44 0 0 1 474 520 Z" fill="#C9541E" stroke-width="12"/> <circle cx="600" cy="514" r="48" fill="#fff" stroke-width="12"/> <circle cx="590" cy="530" r="16" fill="#111" stroke="none"/> <path d="M552 508 A48 48 0 0 1 648 504 L648 504 C620 496 580 498 552 508 Z" fill="#C9541E" stroke-width="10"/> <ellipse cx="512" cy="660" rx="142" ry="104" fill="#E8A866" stroke-width="14"/> <path d="M470 610 C480 590 544 590 554 610 C556 640 528 652 512 652 C496 652 468 640 470 610 Z" fill="#111" stroke-width="8"/> <path d="M492 606 c8 -6 18 -6 24 0" fill="none" stroke="#fff" stroke-width="7"/> <path d="M512 654 L512 690 M452 720 C480 700 540 696 574 716" fill="none" stroke-width="12"/> <circle cx="430" cy="676" r="5" fill="#111" stroke="none"/> <circle cx="450" cy="696" r="5" fill="#111" stroke="none"/> <circle cx="594" cy="676" r="5" fill="#111" stroke="none"/> <circle cx="574" cy="696" r="5" fill="#111" stroke="none"/> <g transform="translate(512 866) scale(.8) translate(-512 -840)"> <g> <path d="M512 700 C602 700 660 764 660 840 C660 892 628 922 606 950 L418 950 C396 922 364 892 364 840 C364 764 422 700 512 700 Z" fill="#F2E6CF" stroke-width="14"/> <clipPath id="hb-bulbTop"><path d="M512 700 C602 700 660 764 660 840 C660 892 628 922 606 950 L418 950 C396 922 364 892 364 840 C364 764 422 700 512 700 Z"/></clipPath> <path clip-path="url(#hb-bulbTop)" d="M340 690 L690 690 L690 812 C640 834 610 800 566 826 C530 846 500 806 456 830 C410 852 380 820 340 836 Z" fill="#C8842F" stroke="none"/> <path d="M368 822 C410 846 440 812 470 832 C510 852 534 808 566 826 C606 846 630 812 658 822" fill="none" stroke-width="10"/> <path clip-path="url(#hb-bulbTop)" d="M420 740 c20 -14 44 -18 60 -14 M560 730 c20 4 40 18 50 34" fill="none" stroke="#F2C27A" stroke-width="10"/> <circle cx="470" cy="890" r="6" fill="#111" stroke="none" opacity=".35"/> <circle cx="550" cy="880" r="5" fill="#111" stroke="none" opacity=".35"/> <circle cx="512" cy="910" r="4" fill="#111" stroke="none" opacity=".35"/> <rect x="420" y="950" width="184" height="34" rx="10" fill="#9AA3AD" stroke-width="12"/> <rect x="432" y="984" width="160" height="34" rx="10" fill="#9AA3AD" stroke-width="12"/> </g> <path d="M300 940 C280 880 310 830 360 830 C400 830 410 870 400 920 C396 950 380 980 350 984 C324 986 308 966 300 940 Z" fill="#4F86B8" stroke-width="14"/> <path d="M318 900 c20 -6 44 -4 70 8" fill="none" stroke-width="8"/> <path d="M724 940 C744 880 714 830 664 830 C624 830 614 870 624 920 C628 950 644 980 674 984 C700 986 716 966 724 940 Z" fill="#4F86B8" stroke-width="14"/> <path d="M706 900 c-20 -6 -44 -4 -70 8" fill="none" stroke-width="8"/> </g> <path d="M800 640 l40 -26 M812 700 l48 0 M224 640 l-40 -26 M212 700 l-48 0" fill="none" stroke="#F2C27A" stroke-width="14"/> </g> </svg>`;
+
+/* ---------- 아이콘 (Lucide) ---------- */
+const ICONS = {
+  bulb:['M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5','M9 18h6','M10 22h4'],
+  refresh:['M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8','M21 3v5h-5','M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16','M8 16H3v5'],
+  plus:['M5 12h14','M12 5v14'],
+  search:['M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16z','m21 21-4.3-4.3'],
+  x:['M18 6 6 18','m6 6 12 12'],
+  trash:['M3 6h18','M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6','M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2'],
+  arrow:['M5 12h14','m12 5 7 7-7 7'],
+  flame:['M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z'],
+  rocket:['M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z','m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z','M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0','M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5'],
+  building:['M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z','M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2','M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2','M10 6h4','M10 10h4','M10 14h4','M10 18h4'],
+  film:['M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z','M7 3v18','M17 3v18','M3 12h18','M3 7.5h4','M3 16.5h4','M17 7.5h4','M17 16.5h4'],
+  wrench:['M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z'],
+  sprout:['M7 20h10','M10 20c5.5-2.5.8-6.4 3-10','M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z','M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z'],
+  inbox:['M22 12h-6l-2 3h-4l-2-3H2','M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z'],
+};
+const svg = (name) => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${(ICONS[name]||[]).map(d=>`<path d="${d}"/>`).join('')}</svg>`;
+function hydrateIcons(){
+  document.querySelectorAll('svg[data-i]').forEach(el => {
+    el.setAttribute('viewBox','0 0 24 24'); el.setAttribute('aria-hidden','true');
+    el.innerHTML = (ICONS[el.dataset.i]||[]).map(d=>`<path d="${d}"/>`).join(''); el.removeAttribute('data-i');
+  });
+}
+
+/* ---------- 데이터 정의 ----------
+   시트에는 기존 단계 값(인박스/검토/…)이 그대로 저장되고, 화면에서만 빵 굽기 이름으로 보여요. */
+const AREAS = ['사업·서비스','회사·AX','콘텐츠','개인 도구','생활·관계'];
+const AREA_ICON = {'사업·서비스':'rocket','회사·AX':'building','콘텐츠':'film','개인 도구':'wrench','생활·관계':'sprout'};
+const STAGES = ['인박스','검토','실험','실행 중','보류','폐기'];
+const STAGE_UI = {
+  '인박스': {name:'반죽',   sub:'인박스', c:'--s-dough'},
+  '검토':   {name:'발효',   sub:'검토',   c:'--s-proof'},
+  '실험':   {name:'오븐',   sub:'실험',   c:'--s-oven'},
+  '실행 중':{name:'완성',   sub:'실행 중', c:'--s-done'},
+  '보류':   {name:'냉동',   sub:'보류',   c:'--s-frozen'},
+  '폐기':   {name:'탄 빵',  sub:'폐기',   c:'--s-trash'},
+  '전체':   {name:'전체',   sub:'',       c:'--muted'},
+};
+const SCORE_KEYS = [['impact','임팩트'],['ease','실행 쉬움'],['interest','흥미']];
+
+/* 곰의 한마디 */
+const LINES = {
+  idle: ['덜 익은 생각도 괜찮아. <b>일단 반죽부터.</b>','반죽만 쌓아두면 <b>쉰내 난다.</b>','오늘은 <b>하나라도 오븐에</b> 넣어봐.','생각났으면 <b>지금 적어.</b> 나중엔 까먹어.'],
+  saved: ['또 반죽이야? 일단 넣어둘게.','받았어. 발효는 네 몫이다.','반죽 +1. 언제 구울 건데?','좋아, 일단 보관.'],
+  updated: ['다듬었네. 좀 낫다.','저장했어. 계속 굽자.','오, 진도 나간다?'],
+  done: ['드디어 구웠네. 인정.','완성! 이게 되네?'],
+  trash: ['태웠구나. 이유는 적어뒀지?','탄 빵도 경험이야.'],
+  deleted: ['반죽째 버렸어.'],
+};
+const pick = arr => arr[Math.floor(Math.random()*arr.length)];
+const VERDICT = sc => !sc ? '세 개 다 매겨봐.' : sc >= 13 ? '당장 오븐에 넣어.' : sc >= 10 ? '꽤 맛있겠는데?' : sc >= 7 ? '좀 더 발효시켜.' : '이건 냉동각.';
+
+let ideas = [];
+let loaded = false;
+const state = { stage:'인박스', area:'전체', q:'', sort:'new' };
+let capArea = '';
+let editing = null, opener = null, delArmed = false;
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cvar = stage => `--c:var(${(STAGE_UI[stage||'인박스']||STAGE_UI['인박스']).c})`;
+const sname = stage => (STAGE_UI[stage||'인박스']||{name:stage}).name;
+
+/* ---------- 서버 (Apps Script API) ---------- */
+const API_URL = 'https://script.google.com/macros/s/AKfycbz7gmWZ2V3Aud9YDXBWRxm2cLTd3ItGiHaeoLRywNPo9IVLLOqX4CR4covbv4zx0dpiOA/exec';
+const store = {
+  get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
+  set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} },
+  del(k){ try{ localStorage.removeItem(k); }catch(e){} },
+};
+const ACTIONS = { getIdeas:'list', addIdea:'add', updateIdea:'update', deleteIdea:'delete' };
+async function call(fn, ...args){
+  const key = store.get('hb-key');
+  if (!key){ showGate(); throw new Error('no key'); }
+  const body = { key, action: ACTIONS[fn] };
+  if (fn === 'addIdea') body.data = args[0];
+  if (fn === 'updateIdea'){ body.id = args[0]; body.data = args[1]; }
+  if (fn === 'deleteIdea') body.id = args[0];
+  const r = await fetch(API_URL, { method:'POST', headers:{ 'Content-Type':'text/plain;charset=utf-8' }, body: JSON.stringify(body) });
+  const j = await r.json();
+  if (!j.ok){
+    if (j.error === 'unauthorized'){ store.del('hb-key'); showGate('열쇠가 안 맞아. 다시 확인해봐.'); }
+    throw new Error(j.error || 'error');
+  }
+  return j.result;
+}
+function cacheIdeas(){ store.set('hb-cache', JSON.stringify(ideas)); }
+
+/* ---------- 열쇠 화면 ---------- */
+function showGate(msg){
+  $('gate').classList.add('show');
+  $('keyErr').textContent = msg || ''; $('keyErr').classList.toggle('show', !!msg);
+  setTimeout(() => $('keyInput').focus(), 50);
+}
+async function submitKey(){
+  const k = $('keyInput').value.trim();
+  if (!k){ $('keyErr').textContent = '열쇠를 입력해줘.'; $('keyErr').classList.add('show'); return; }
+  $('keySave').disabled = true; $('keySave').textContent = '확인 중…';
+  store.set('hb-key', k);
+  try{
+    ideas = await call('getIdeas'); loaded = true; cacheIdeas();
+    $('gate').classList.remove('show'); $('keyInput').value = '';
+    render(); setBubble(); toast('어서 와. 반죽하자.');
+  }catch(e){
+    if (e.message !== 'unauthorized'){ $('keyErr').textContent = '연결이 안 돼. 인터넷이나 배포 설정을 확인해봐.'; $('keyErr').classList.add('show'); }
+  }finally{
+    $('keySave').disabled = false; $('keySave').textContent = '들어가기';
+  }
+}
+function toast(msg){
+  const t = $('toast'); t.innerHTML = `<span class="tface" aria-hidden="true">${BEAR}</span>${esc(msg)}`; t.classList.add('show');
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 2200);
+}
+function scoreOf(o){
+  const a = +o.impact||0, b = +o.ease||0, c = +o.interest||0;
+  return (a && b && c) ? a+b+c : '';
+}
+function nowStr(){
+  const d = new Date(), p = n => String(n).padStart(2,'0');
+  return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+function relDate(s){
+  if(!s) return '';
+  const d = new Date(String(s).replace(' ','T')); if (isNaN(d)) return '';
+  const diff = Math.floor((new Date().setHours(0,0,0,0) - new Date(d).setHours(0,0,0,0)) / 864e5);
+  if (diff <= 0) return '오늘'; if (diff === 1) return '어제'; if (diff < 7) return `${diff}일 전`;
+  return `${d.getMonth()+1}/${d.getDate()}`;
+}
+function setStatus(){
+  const dough = ideas.filter(i => (i.stage||'인박스')==='인박스').length;
+  const done = ideas.filter(i => i.stage==='실행 중').length;
+  $('status').textContent = loaded ? `반죽 ${dough} · 완성 ${done} · 전체 ${ideas.length}` : '오븐 예열 중…';
+}
+function setBubble(){
+  const dough = ideas.filter(i => (i.stage||'인박스')==='인박스').length;
+  let line = pick(LINES.idle);
+  if (loaded && dough >= 10) line = `반죽이 <b>${dough}개</b>나 쌓였어. 발효 좀 시켜.`;
+  else if (loaded && ideas.length && !ideas.some(i => i.stage==='실험' || i.stage==='실행 중')) line = '아직 <b>오븐에 들어간 게 하나도 없네?</b>';
+  $('bubble').innerHTML = line;
+}
+
+/* ---------- 칩 ---------- */
+function areaChips(el, current, onPick){
+  el.innerHTML = AREAS.map(v =>
+    `<button type="button" class="chip" aria-pressed="${v===current}" data-v="${esc(v)}">${svg(AREA_ICON[v])}${esc(v)}</button>`).join('');
+  el.querySelectorAll('.chip').forEach(c => c.onclick = () => onPick(c.dataset.v === current ? '' : c.dataset.v));
+}
+function stageChips(el, current, onPick){
+  el.innerHTML = STAGES.map(v =>
+    `<button type="button" class="chip stage-chip" style="${cvar(v)}" aria-pressed="${v===current}" data-v="${esc(v)}">
+      <span class="dot" aria-hidden="true"></span>${sname(v)}<span class="sub">${STAGE_UI[v].sub}</span></button>`).join('');
+  el.querySelectorAll('.chip').forEach(c => c.onclick = () => onPick(c.dataset.v));
+}
+
+/* ---------- 렌더 ---------- */
+function renderCapture(){ areaChips($('capAreas'), capArea, v => { capArea = v; renderCapture(); }); }
+
+function renderTabs(){
+  const counts = { '전체': ideas.length };
+  STAGES.forEach(s => counts[s] = ideas.filter(i => (i.stage||'인박스') === s).length);
+  $('tabs').innerHTML = [...STAGES,'전체'].map(s =>
+    `<button type="button" class="tab" style="${cvar(s)}" aria-pressed="${s===state.stage}" data-v="${s}" aria-label="${sname(s)} (${STAGE_UI[s].sub||'전체'}) ${counts[s]||0}개">
+      ${s==='전체'?'':'<span class="dot" aria-hidden="true"></span>'}${sname(s)}<span class="n" aria-hidden="true">${counts[s]||0}</span></button>`).join('');
+  $('tabs').querySelectorAll('.tab').forEach(c => c.onclick = () => { state.stage = c.dataset.v; render(); });
+}
+
+function filtered(){
+  const q = state.q.trim().toLowerCase();
+  const arr = ideas.filter(i => {
+    if (state.stage !== '전체' && (i.stage||'인박스') !== state.stage) return false;
+    if (state.area !== '전체' && (state.area === '미분류' ? i.area : i.area !== state.area)) return false;
+    if (q && ![i.title,i.why,i.tags,i.nextAction,i.note].join(' ').toLowerCase().includes(q)) return false;
+    return true;
+  });
+  const by = {
+    new: (a,b) => String(b.createdAt).localeCompare(String(a.createdAt)),
+    updated: (a,b) => String(b.updatedAt).localeCompare(String(a.updatedAt)),
+    score: (a,b) => (+scoreOf(b)||0) - (+scoreOf(a)||0) || String(b.createdAt).localeCompare(String(a.createdAt)),
+  };
+  return arr.sort(by[state.sort]);
+}
+
+const EMPTY = {
+  '인박스': ['반죽통이 텅 비었어','머릿속에 뭐 없어? 위에 던져봐.'],
+  '검토':   ['발효 중인 게 없네','반죽 하나 골라서 점수 매겨봐.'],
+  '실험':   ['오븐이 차갑다','제일 점수 높은 거 하나 넣어봐.'],
+  '실행 중':['완성된 빵이 아직 없어','언젠가는 구워지겠지… 아마도.'],
+  '보류':   ['냉동실이 비었어','당장 못 할 건 여기 얼려둬.'],
+  '폐기':   ['탄 빵이 없네','버릴 줄도 알아야 맛있는 빵이 나와.'],
+  '전체':   ['아직 아무것도 없어','첫 반죽을 위에 던져봐.'],
+};
+
+function renderList(){
+  if (!loaded){ $('list').innerHTML = '<div class="skel"></div><div class="skel"></div><div class="skel"></div>'; return; }
+  const arr = filtered();
+  if (!arr.length){
+    const [t, s] = (state.q || state.area !== '전체') ? ['그런 반죽은 없는데?','필터나 검색어를 바꿔봐.'] : EMPTY[state.stage];
+    $('list').innerHTML = `<div class="empty"><div class="face" aria-hidden="true">${BEAR}</div><b>${t}</b>${s}</div>`;
+    return;
+  }
+  $('list').innerHTML = arr.map(i => {
+    const sc = scoreOf(i), stage = i.stage||'인박스';
+    const tags = String(i.tags||'').split(',').map(s=>s.trim()).filter(Boolean);
+    const pending = String(i.id).startsWith('tmp-');
+    return `<button type="button" class="item ink press ${pending?'pending':''}" style="${cvar(stage)}" data-id="${esc(i.id)}" ${pending?'aria-disabled="true"':''}
+        aria-label="${esc(i.title)} — ${sname(stage)}${sc?`, ${sc}점`:''}">
+      <div class="item-head"><div class="t">${esc(i.title)}</div>${sc?`<span class="score">${svg('flame')}${sc}</span>`:''}</div>
+      ${i.why ? `<div class="w">${esc(i.why)}</div>` : ''}
+      ${i.nextAction ? `<div class="next">${svg('arrow')}<span>${esc(i.nextAction)}</span></div>` : ''}
+      <div class="meta">
+        ${state.stage==='전체' ? `<span class="tag stage">${sname(stage)}</span>` : ''}
+        <span class="tag">${i.area ? svg(AREA_ICON[i.area]||'inbox')+esc(i.area) : '미분류'}</span>
+        ${tags.map(t=>`<span class="tag">#${esc(t)}</span>`).join('')}
+        <span class="date">${pending ? '넣는 중…' : relDate(i.createdAt)}</span>
+      </div>
+    </button>`;
+  }).join('');
+  $('list').querySelectorAll('.item').forEach(el => el.onclick = () => openEditor(el.dataset.id, el));
+}
+
+function render(){ renderTabs(); renderList(); setStatus(); }
+
+/* ---------- 캡처 ---------- */
+async function capture(){
+  const title = $('capTitle').value.trim();
+  if (!title){ $('capErr').classList.add('show'); $('capTitle').setAttribute('aria-invalid','true'); $('capTitle').focus(); return; }
+  const data = { title, why: $('capWhy').value.trim(), area: capArea, stage: '인박스' };
+  const tmp = Object.assign({ id: 'tmp-'+Date.now(), createdAt: nowStr(), updatedAt: nowStr() }, data);
+  ideas.push(tmp);
+  $('capTitle').value = ''; $('capWhy').value = ''; capArea = ''; renderCapture();
+  if (state.stage !== '인박스' && state.stage !== '전체') state.stage = '인박스';
+  render(); $('capTitle').focus();
+  try{
+    const saved = await call('addIdea', data);
+    ideas = ideas.map(i => i.id === tmp.id ? saved : i);
+    cacheIdeas(); render(); setBubble(); toast(pick(LINES.saved));
+  }catch(e){
+    ideas = ideas.filter(i => i.id !== tmp.id);
+    $('capTitle').value = data.title; $('capWhy').value = data.why; capArea = data.area; renderCapture();
+    render(); toast('오븐 고장. 다시 눌러봐.');
+  }
+}
+
+/* ---------- 편집 ---------- */
+function renderEditor(){
+  areaChips($('eAreas'), editing.area, v => { editing.area = v; renderEditor(); });
+  stageChips($('eStages'), editing.stage||'인박스', v => { editing.stage = v; renderEditor(); });
+  $('eScores').innerHTML = SCORE_KEYS.map(([k,l]) => {
+    const cur = +editing[k]||0;
+    return `<div class="score-row"><span class="lbl" id="sl-${k}">${l}</span>
+      <div class="seg" role="radiogroup" aria-labelledby="sl-${k}">
+      ${[1,2,3,4,5].map(n => `<button type="button" role="radio" aria-checked="${cur===n}" class="${n<cur?'fill':''}" data-k="${k}" data-n="${n}" aria-label="${l} ${n}점">${n}</button>`).join('')}
+      </div></div>`;
+  }).join('');
+  $('eScores').querySelectorAll('.seg button').forEach(b => b.onclick = () => {
+    const k = b.dataset.k, n = +b.dataset.n;
+    editing[k] = (+editing[k] === n) ? '' : n; renderEditor();
+    $('eScores').querySelector(`[data-k="${k}"][data-n="${n}"]`).focus();
+  });
+  const sc = scoreOf(editing);
+  $('eTotal').textContent = sc ? `${sc}/15` : '–';
+  $('eVerdict').textContent = VERDICT(sc);
+  $('eStamp').textContent = `반죽한 날 ${editing.createdAt||'-'} · 마지막 손질 ${editing.updatedAt||'-'}`;
+}
+
+function armDelete(on){
+  delArmed = on;
+  $('eDel').classList.toggle('confirm', on);
+  $('eDel').querySelector('span').textContent = on ? '진짜 버려?' : '삭제';
+}
+
+function openEditor(id, el){
+  const src = ideas.find(i => i.id === id);
+  if (!src || String(id).startsWith('tmp-')) return;
+  editing = Object.assign({}, src); opener = el;
+  $('eTitle').value = editing.title||''; $('eWhy').value = editing.why||'';
+  $('eNext').value = editing.nextAction||''; $('eTags').value = editing.tags||''; $('eNote').value = editing.note||'';
+  $('eErr').classList.remove('show'); $('eTitle').removeAttribute('aria-invalid');
+  armDelete(false); renderEditor();
+  document.body.style.overflow = 'hidden';
+  $('sheet').showModal();
+  $('sheet').querySelector('.sheet-body').scrollTop = 0;
+  $('eTitle').focus();
+}
+function closeEditor(){ if ($('sheet').open) $('sheet').close(); }
+function onSheetClosed(){
+  document.body.style.overflow = ''; editing = null; armDelete(false);
+  const id = opener && opener.dataset.id;
+  const again = id && document.querySelector(`.item[data-id="${CSS.escape(id)}"]`);
+  (again || $('capTitle')).focus({preventScroll:true});
+}
+
+async function saveEditor(){
+  if (!editing) return;
+  const data = {
+    title: $('eTitle').value.trim(), why: $('eWhy').value.trim(),
+    area: editing.area||'', stage: editing.stage||'인박스',
+    impact: editing.impact||'', ease: editing.ease||'', interest: editing.interest||'',
+    nextAction: $('eNext').value.trim(), tags: $('eTags').value.trim(), note: $('eNote').value.trim()
+  };
+  if (!data.title){ $('eErr').classList.add('show'); $('eTitle').setAttribute('aria-invalid','true'); $('eTitle').focus(); return; }
+  const id = editing.id, before = ideas.find(i => i.id === id);
+  const stageChanged = before && before.stage !== data.stage;
+  ideas = ideas.map(i => i.id === id ? Object.assign({}, i, data, { updatedAt: nowStr() }) : i);
+  closeEditor(); render();
+  try{
+    const saved = await call('updateIdea', id, data);
+    ideas = ideas.map(i => i.id === id ? saved : i); cacheIdeas(); render(); setBubble();
+    toast(stageChanged && data.stage==='실행 중' ? pick(LINES.done) : stageChanged && data.stage==='폐기' ? pick(LINES.trash) : pick(LINES.updated));
+  }catch(e){
+    ideas = ideas.map(i => i.id === id ? before : i); render(); toast('오븐 고장. 다시 저장해봐.');
+  }
+}
+
+async function deleteEditor(){
+  if (!editing) return;
+  if (!delArmed){ armDelete(true); clearTimeout(armDelete._t); armDelete._t = setTimeout(() => armDelete(false), 3000); return; }
+  const id = editing.id, before = ideas.slice();
+  ideas = ideas.filter(i => i.id !== id); opener = null; closeEditor(); render();
+  try{ await call('deleteIdea', id); cacheIdeas(); setBubble(); toast(pick(LINES.deleted)); }
+  catch(e){ ideas = before; render(); toast('삭제 실패. 다시 해봐.'); }
+}
+
+/* ---------- 초기화 ---------- */
+async function load(){
+  if (!store.get('hb-key')){ showGate(); return; }
+  $('reload').classList.add('spin');
+  try{ ideas = await call('getIdeas'); loaded = true; cacheIdeas(); render(); setBubble(); }
+  catch(e){
+    if (e.message === 'unauthorized' || e.message === 'no key') return;
+    loaded = true; render(); toast(ideas.length ? '오프라인이야. 저장된 목록을 보여줄게.' : '반죽통을 못 열었어. 새로고침 눌러봐.');
+  }
+  finally{ $('reload').classList.remove('spin'); }
+}
+function init(){
+  hydrateIcons();
+  $('areaFilter').innerHTML = ['전체', ...AREAS, '미분류'].map(a => `<option value="${a}">${a==='전체'?'모든 영역':a}</option>`).join('');
+  $('areaFilter').onchange = e => { state.area = e.target.value; renderList(); };
+  $('sort').onchange = e => { state.sort = e.target.value; renderList(); };
+  let qt; $('q').oninput = e => { clearTimeout(qt); qt = setTimeout(() => { state.q = e.target.value; renderList(); }, 120); };
+  $('capSave').onclick = capture;
+  $('capTitle').addEventListener('input', () => { $('capErr').classList.remove('show'); $('capTitle').removeAttribute('aria-invalid'); });
+  $('capTitle').addEventListener('keydown', e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); capture(); } });
+  $('capWhy').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); capture(); } });
+  $('eTitle').addEventListener('input', () => { $('eErr').classList.remove('show'); $('eTitle').removeAttribute('aria-invalid'); });
+  $('eSave').onclick = saveEditor; $('eCancel').onclick = closeEditor; $('eClose').onclick = closeEditor;
+  $('eDel').onclick = deleteEditor;
+  $('sheet').addEventListener('close', onSheetClosed);
+  $('sheet').addEventListener('click', e => { if (e.target === $('sheet')) closeEditor(); });
+  $('sheet').addEventListener('keydown', e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); saveEditor(); } });
+  $('reload').onclick = load;
+  const f = $('filters');
+  new IntersectionObserver(([en]) => f.classList.toggle('stuck', en.intersectionRatio < 1), { threshold:[1], rootMargin:'-1px 0px 0px 0px' }).observe(f);
+  $('keySave').onclick = submitKey;
+  $('keyInput').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); submitKey(); } });
+  $('resetKey').onclick = () => { store.del('hb-key'); showGate(); };
+  try{ const c = JSON.parse(store.get('hb-cache') || 'null'); if (Array.isArray(c)){ ideas = c; loaded = true; } }catch(e){}
+  renderCapture(); render(); setBubble(); load();
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && store.get('hb-key') && !$('sheet').open) load(); });
+}
+init();
 </script>
 </body>
 </html>
