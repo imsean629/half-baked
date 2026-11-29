@@ -7,20 +7,23 @@
 <meta name="description" content="덜 익은 아이디어를 굽는 곳">
 <meta name="theme-color" content="#121010">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Half-Baked">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=3">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=4">
 <link rel="icon" type="image/png" href="favicon.png?v=2">
-<link rel="manifest" href="manifest.webmanifest?v=3">
 <script>
   // 실제 앱 주소 (Apps Script 웹앱)
   var APP_URL = 'https://script.google.com/macros/s/AKfycbz7gmWZ2V3Aud9YDXBWRxm2cLTd3ItGiHaeoLRywNPo9IVLLOqX4CR4covbv4zx0dpiOA/exec';
   // 홈 화면 아이콘으로 실행했을 때만 바로 앱으로 이동 (브라우저로 열면 안내 화면을 보여줌)
-  var standalone = window.navigator.standalone === true ||
-    (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
-  if (standalone) location.replace(APP_URL);
+  // iOS 홈 화면 아이콘으로 실행했을 때만, 화면이 실제로 보일 때 앱으로 이동
+  // (홈 화면에 추가하는 동안 iOS가 페이지를 몰래 읽을 때는 넘어가지 않도록)
+  function goIfLaunched(){
+    if (window.navigator.standalone === true && document.visibilityState === 'visible') {
+      setTimeout(function(){ location.replace(APP_URL); }, 400);
+    }
+  }
+  window.addEventListener('pageshow', goIfLaunched);
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
