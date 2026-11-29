@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Half-Baked</title>
+<meta name="description" content="덜 익은 아이디어를 굽는 곳">
+<meta name="theme-color" content="#121010">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Half-Baked">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<script>
+  // 실제 앱 주소 (Apps Script 웹앱)
+  var APP_URL = 'https://script.google.com/macros/s/AKfycbz7gmWZ2V3Aud9YDXBWRxm2cLTd3ItGiHaeoLRywNPo9IVLLOqX4CR4covbv4zx0dpiOA/exec';
+  // 홈 화면 아이콘으로 실행했을 때만 바로 앱으로 이동 (브라우저로 열면 안내 화면을 보여줌)
+  var standalone = window.navigator.standalone === true ||
+    (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+    /[?&]launch=app/.test(location.search);
+  if (standalone) location.replace(APP_URL);
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root{--paper:#121010;--surface:#1D1917;--fg:#F4EBDD;--muted:#B9AC9C;--line:#F4EBDD;--primary:#F07A3A;--ink:#141110}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100dvh;background:var(--paper);color:var(--fg);display:flex;align-items:center;justify-content:center;
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;
+    padding:calc(24px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));-webkit-font-smoothing:antialiased}
+  main{width:100%;max-width:380px;text-align:center}
+  .icon{width:132px;height:132px;margin:0 auto 18px;display:block;filter:drop-shadow(5px 5px 0 #000)}
+  h1{font-family:"Bagel Fat One",sans-serif;font-weight:400;font-size:40px;line-height:1;margin:0 0 8px}
+  .tag{color:var(--muted);margin:0 0 28px;font-weight:500}
+  .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;border-radius:14px;
+    background:var(--primary);color:var(--ink);font-weight:800;font-size:17px;text-decoration:none;
+    border:2px solid var(--line);box-shadow:4px 4px 0 #000;transition:transform .1s,box-shadow .1s}
+  .btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #000}
+  .btn:focus-visible{outline:3px solid var(--primary);outline-offset:4px}
+  .guide{margin-top:28px;text-align:left;background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:16px 18px;box-shadow:4px 4px 0 #000}
+  .guide b{display:block;margin-bottom:8px;font-size:15px}
+  .guide ol{margin:0;padding-left:20px;color:var(--muted);font-size:14px;line-height:1.7}
+  .guide strong{color:var(--fg)}
+  .os{display:none}
+  .ios .os.ios,.android .os.android,.other .os.other{display:block}
+</style>
+</head>
+<body>
+<main>
+  <img class="icon" src="icon.svg" alt="Half-Baked 아이콘: 반쯤 구운 전구 반죽을 든 제빵사 곰">
+  <h1>Half-Baked</h1>
+  <p class="tag">덜 익은 생각도 괜찮아. 일단 반죽부터.</p>
+  <a class="btn" id="open" href="">반죽하러 가기 →</a>
+
+  <section class="guide" aria-label="홈 화면에 추가하는 방법">
+    <b>홈 화면에 곰 아이콘으로 추가하기</b>
+    <ol class="os ios">
+      <li>Safari 아래쪽 <strong>공유 버튼(□↑)</strong>을 누르세요</li>
+      <li><strong>홈 화면에 추가</strong>를 고르세요</li>
+      <li>이름이 Half-Baked인지 확인하고 <strong>추가</strong></li>
+    </ol>
+    <ol class="os android">
+      <li>Chrome 오른쪽 위 <strong>⋮</strong>를 누르세요</li>
+      <li><strong>홈 화면에 추가</strong> (또는 앱 설치)를 고르세요</li>
+      <li><strong>추가</strong>를 누르면 끝</li>
+    </ol>
+    <ol class="os other">
+      <li>폰에서 이 페이지를 열어주세요</li>
+      <li>브라우저 메뉴에서 <strong>홈 화면에 추가</strong>를 고르세요</li>
+    </ol>
+  </section>
+</main>
+<script>
+  document.getElementById('open').href = APP_URL;
+  var ua = navigator.userAgent;
+  document.body.className = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) ? 'ios'
+    : /Android/.test(ua) ? 'android' : 'other';
+</script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <clipPath id="frame"><rect width="1024" height="1024" rx="230"/></clipPath>
+    <pattern id="hatch" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
+      <line x1="0" y1="0" x2="0" y2="18" stroke="#111" stroke-width="5"/>
+    </pattern>
+    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r="3.2" fill="#4F86B8"/>
+    </pattern>
+  </defs>
+
+  <g clip-path="url(#frame)" stroke="#111" stroke-linejoin="round" stroke-linecap="round">
+    <!-- 배경 -->
+    <rect width="1024" height="1024" fill="#111" stroke="none"/>
+
+    <!-- 몸통 / 앞치마 -->
+    <path d="M250 1060 C250 880 330 800 512 800 C694 800 774 880 774 1060 Z" fill="#E2692B" stroke-width="16"/>
+    <path d="M360 1060 L380 850 C430 830 594 830 644 850 L664 1060 Z" fill="#F4EBDD" stroke-width="14"/>
+
+    <!-- 귀 -->
+    <circle cx="290" cy="360" r="78" fill="#E2692B" stroke-width="16"/>
+    <circle cx="290" cy="360" r="38" fill="#E8A866" stroke-width="10"/>
+    <circle cx="734" cy="360" r="78" fill="#E2692B" stroke-width="16"/>
+    <circle cx="734" cy="360" r="38" fill="#E8A866" stroke-width="10"/>
+
+    <!-- 머리 -->
+    <path d="M512 300 C700 300 790 420 790 560 C790 720 670 820 512 820 C354 820 234 720 234 560 C234 420 324 300 512 300 Z" fill="#E2692B" stroke-width="16"/>
+    <!-- 볼 해칭 -->
+    <path d="M262 600 C270 680 320 740 380 770 C350 700 300 660 262 600 Z" fill="url(#hatch)" stroke="none"/>
+    <path d="M762 600 C754 680 704 740 644 770 C674 700 724 660 762 600 Z" fill="url(#hatch)" stroke="none"/>
+
+    <!-- 제빵사 모자 -->
+    <path d="M340 330 C300 250 330 150 420 160 C440 80 584 80 604 160 C694 150 724 250 684 330 Z" fill="#F4EBDD" stroke-width="16"/>
+    <path d="M440 190 C450 240 455 280 450 325 M584 190 C574 240 569 280 574 325 M512 140 C515 200 515 270 512 328" fill="none" stroke-width="8"/>
+    <path d="M330 320 C400 300 624 300 694 320 L688 380 C620 362 404 362 336 380 Z" fill="#F4EBDD" stroke-width="16"/>
+    <!-- 밀가루 자국 -->
+    <path d="M300 460 c14 -10 30 -6 34 6 c-10 10 -26 8 -34 -6z" fill="#F4EBDD" stroke="none"/>
+    <circle cx="352" cy="448" r="7" fill="#F4EBDD" stroke="none"/>
+
+    <!-- 눈썹: 한쪽만 치켜올림 -->
+    <path d="M380 450 C410 440 450 444 480 462" fill="none" stroke-width="22"/>
+    <path d="M548 470 C580 430 620 418 660 426" fill="none" stroke-width="22"/>
+
+    <!-- 눈 (반쯤 감긴 눈꺼풀) -->
+    <circle cx="430" cy="520" r="44" fill="#fff" stroke-width="12"/>
+    <circle cx="442" cy="532" r="15" fill="#111" stroke="none"/>
+    <path d="M386 520 A44 44 0 0 1 474 520 Z" fill="#C9541E" stroke-width="12"/>
+    <circle cx="600" cy="514" r="48" fill="#fff" stroke-width="12"/>
+    <circle cx="590" cy="530" r="16" fill="#111" stroke="none"/>
+    <path d="M552 508 A48 48 0 0 1 648 504 L648 504 C620 496 580 498 552 508 Z" fill="#C9541E" stroke-width="10"/>
+
+    <!-- 주둥이 -->
+    <ellipse cx="512" cy="660" rx="142" ry="104" fill="#E8A866" stroke-width="14"/>
+    <path d="M470 610 C480 590 544 590 554 610 C556 640 528 652 512 652 C496 652 468 640 470 610 Z" fill="#111" stroke-width="8"/>
+    <path d="M492 606 c8 -6 18 -6 24 0" fill="none" stroke="#fff" stroke-width="7"/>
+    <!-- 못마땅한 입 -->
+    <path d="M512 654 L512 690 M452 720 C480 700 540 696 574 716" fill="none" stroke-width="12"/>
+    <!-- 수염 점 -->
+    <circle cx="430" cy="676" r="5" fill="#111" stroke="none"/>
+    <circle cx="450" cy="696" r="5" fill="#111" stroke="none"/>
+    <circle cx="594" cy="676" r="5" fill="#111" stroke="none"/>
+    <circle cx="574" cy="696" r="5" fill="#111" stroke="none"/>
+
+    <g transform="translate(512 866) scale(.8) translate(-512 -840)">
+    <!-- 전구 모양 반죽: 위는 구워짐, 아래는 날반죽 -->
+    <g>
+      <path d="M512 700 C602 700 660 764 660 840 C660 892 628 922 606 950 L418 950 C396 922 364 892 364 840 C364 764 422 700 512 700 Z" fill="#F2E6CF" stroke-width="14"/>
+      <clipPath id="bulbTop"><path d="M512 700 C602 700 660 764 660 840 C660 892 628 922 606 950 L418 950 C396 922 364 892 364 840 C364 764 422 700 512 700 Z"/></clipPath>
+      <path clip-path="url(#bulbTop)" d="M340 690 L690 690 L690 812 C640 834 610 800 566 826 C530 846 500 806 456 830 C410 852 380 820 340 836 Z" fill="#C8842F" stroke="none"/>
+      <path d="M368 822 C410 846 440 812 470 832 C510 852 534 808 566 826 C606 846 630 812 658 822" fill="none" stroke-width="10"/>
+      <path clip-path="url(#bulbTop)" d="M420 740 c20 -14 44 -18 60 -14 M560 730 c20 4 40 18 50 34" fill="none" stroke="#F2C27A" stroke-width="10"/>
+      <!-- 날반죽 표시 -->
+      <circle cx="470" cy="890" r="6" fill="#111" stroke="none" opacity=".35"/>
+      <circle cx="550" cy="880" r="5" fill="#111" stroke="none" opacity=".35"/>
+      <circle cx="512" cy="910" r="4" fill="#111" stroke="none" opacity=".35"/>
+      <!-- 전구 소켓 -->
+      <rect x="420" y="950" width="184" height="34" rx="10" fill="#9AA3AD" stroke-width="12"/>
+      <rect x="432" y="984" width="160" height="34" rx="10" fill="#9AA3AD" stroke-width="12"/>
+    </g>
+
+    <!-- 오븐 장갑 낀 두 손 -->
+    <path d="M300 940 C280 880 310 830 360 830 C400 830 410 870 400 920 C396 950 380 980 350 984 C324 986 308 966 300 940 Z" fill="#4F86B8" stroke-width="14"/>
+    <path d="M318 900 c20 -6 44 -4 70 8" fill="none" stroke-width="8"/>
+    <path d="M724 940 C744 880 714 830 664 830 C624 830 614 870 624 920 C628 950 644 980 674 984 C700 986 716 966 724 940 Z" fill="#4F86B8" stroke-width="14"/>
+    <path d="M706 900 c-20 -6 -44 -4 -70 8" fill="none" stroke-width="8"/>
+    </g>
+    <!-- 반짝 효과 -->
+    <path d="M800 640 l40 -26 M812 700 l48 0 M224 640 l-40 -26 M212 700 l-48 0" fill="none" stroke="#F2C27A" stroke-width="14"/>
+  </g>
+</svg>
